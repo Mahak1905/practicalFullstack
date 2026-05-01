@@ -10,15 +10,15 @@ http.createServer((req, res) => {
 
     //1. add visitor timestamp
     if(req.url == '/updateUser' && req.method == 'GET'){
-        fs.appendFile(file, newDate().toISOstring + "\n", () => {
+        fs.appendFile(file, new Date().toISOString() + "\n", () => {
           res.end("Visitor added");  
         });
     }
 
     //2. show log file 
     else if(req.url == "/saveLog" && req.method == "GET"){
-        fs.readFile(file, "Utf8", (err,data) => {
-            red.end(data);
+        fs.readFile(file, "utf8", (err,data) => {
+            res.end(data);
         });
     }
 
